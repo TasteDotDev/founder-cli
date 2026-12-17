@@ -4,7 +4,7 @@
   "description": "Business consultant in your terminal — 568 frameworks, any LLM",
   "type": "module",
   "bin": {
-    "founder": "./dist/index.js"
+    "founder": "dist/index.js"
   },
   "files": [
     "dist"
@@ -52,7 +52,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TasteDotDev/founder-cli"
+    "url": "git+https://github.com/TasteDotDev/founder-cli.git"
   },
   "keywords": [
     "founder",

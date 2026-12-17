@@ -1,0 +1,110 @@
+[
+  {
+    "id": 201,
+    "title": "AI Coding Agent Guardrails GTM",
+    "slug": "ai-agent-guardrails-gtm",
+    "category": "ai-native",
+    "tags": ["ai-agents", "security", "developer-tools", "yc-w26"],
+    "context": "Inspired by Runtime, Cascade, Salus from YC W26. Building safety infrastructure for coding agents.",
+    "prompt": "We built guardrails for AI coding agents — sandboxed environments, action validation before execution, real-time monitoring. Every company deploying Devin or Claude Code needs this, but nobody wants to pay for safety. They just want to ship faster. How do we sell security to people who only care about speed?"
+  },
+  {
+    "id": 202,
+    "title": "AI Law Firm Flat-Fee Trust",
+    "slug": "ai-law-firm-trust",
+    "category": "ai-native",
+    "tags": ["legal", "ai-services", "pricing", "yc-w26"],
+    "context": "Inspired by Arcline, General Legal, Vector Legal from YC W26. AI-first legal services.",
+    "prompt": "We're an AI-first law firm. Traditional firms charge $500/hr and take 2 weeks. We generate the same contract review, incorporation docs, and IP filings in 10 minutes for $99 flat fee. Revenue is $40K/mo growing 25% MoM. But enterprise clients keep asking 'who actually reviewed this?' How do we build trust when our competitive advantage is that no human touched it?"
+  },
+  {
+    "id": 203,
+    "title": "AI Voice Agent Dental Churn",
+    "slug": "ai-voice-dental-churn",
+    "category": "ai-native",
+    "tags": ["voice-ai", "healthcare", "churn", "yc-w26"],
+    "context": "Inspired by Patientdesk.ai, Zatanna from YC W26. AI receptionists for healthcare.",
+    "prompt": "Our AI receptionist answers calls for dental offices 24/7 — books appointments, handles insurance questions, manages cancellations. 50 practices paying $300/mo. But monthly churn is 15% because dentists panic when a patient complains the 'robot answered.' How do we fix churn when the product works but the optics scare people?"
+  },
+  {
+    "id": 204,
+    "title": "AI Compliance Without Regulatory Blessing",
+    "slug": "ai-compliance-no-blessing",
+    "category": "ai-native",
+    "tags": ["fintech", "compliance", "regulation", "yc-w26"],
+    "context": "Inspired by Fenrock, Oxus from YC W26. AI agents for bank compliance.",
+    "prompt": "We built AI agents that automate anti-money-laundering compliance for banks — transaction monitoring, suspicious activity reports, KYC reviews. Banks love the demo. But their compliance officers say 'we can't tell regulators an AI made this decision.' How do we sell when the buyer needs regulatory cover that doesn't exist yet?"
+  },
+  {
+    "id": 205,
+    "title": "Payments API for AI Agents",
+    "slug": "payments-api-ai-agents",
+    "category": "ai-native",
+    "tags": ["fintech", "ai-agents", "infrastructure", "yc-w26"],
+    "context": "Inspired by Maven, Sponge from YC W26. Financial infrastructure for autonomous agents.",
+    "prompt": "We built a payments API for AI agents — lets autonomous agents hold funds, make purchases, book services, and process refunds with PCI compliance built in. The problem: we're building infrastructure for a market that barely exists. We have 30 developer signups and 3 paying customers. How do we build a business on infrastructure for autonomous agents when most agents can't even reliably browse the web yet?"
+  },
+  {
+    "id": 206,
+    "title": "AI Agents Replacing Salesforce",
+    "slug": "ai-agents-replacing-salesforce",
+    "category": "ai-native",
+    "tags": ["crm", "ai-agents", "enterprise", "yc-w26"],
+    "context": "Inspired by Ressl AI, FullSeam from YC W26. AI agents that do the work, not just store data.",
+    "prompt": "We're not building a better CRM. We're building AI agents that actually DO the revenue operations — they process contracts, update deal stages from email context, generate invoices, and chase payments. 20 early customers say 'this is what Salesforce should have been.' But Salesforce has 10,000 integrations and we have 3. How do we compete when the incumbent's moat is the ecosystem, not the product?"
+  },
+  {
+    "id": 207,
+    "title": "Per-Estimate Pricing Construction AI",
+    "slug": "per-estimate-pricing-construction",
+    "category": "ai-native",
+    "tags": ["construction", "pricing", "vertical-ai", "yc-w26"],
+    "context": "Inspired by Scout Out, Bidflow from YC W26. AI estimating for contractors.",
+    "prompt": "We built AI estimating for electrical contractors — upload blueprints, get a detailed materials and labor estimate in 5 minutes instead of 2 days. Contractors love it but refuse to pay monthly SaaS. They want to pay per estimate. Our LLM + vision model costs us $2.50 per estimate. How do we price this when the customer wants transactional pricing but our costs are high and variable?"
+  },
+  {
+    "id": 208,
+    "title": "AI Agent Monitoring Datadog Problem",
+    "slug": "ai-agent-monitoring",
+    "category": "ai-native",
+    "tags": ["devtools", "observability", "ai-agents", "yc-w26"],
+    "context": "Inspired by Sentrial, Oximy, Moda from YC W26. Monitoring and analytics for AI agents.",
+    "prompt": "We built the Datadog for AI agents — tracks success rates, costs per task, latency, hallucination rates, tool-use patterns, and ROI per agent. AI teams know they need observability but keep building homegrown dashboards instead of buying ours. We have 200 free users and 8 paying ($199/mo). How do we break through when everyone agrees the problem exists but nobody prioritizes buying the solution?"
+  },
+  {
+    "id": 209,
+    "title": "AI Wearable Privacy Backlash",
+    "slug": "ai-wearable-privacy-backlash",
+    "category": "ai-native",
+    "tags": ["hardware", "privacy", "consumer", "yc-w26"],
+    "context": "Inspired by Pocket, Button Computer from YC W26. AI wearable devices.",
+    "prompt": "We built an AI pendant that captures your conversations and thoughts throughout the day, transcribes everything, and gives you a searchable memory. 2,000 units shipped, users love it, 4.8 stars. But we're getting destroyed on social media — 'surveillance device,' 'dystopian,' 'would you wear a wire to your own life?' Press coverage is 80% negative. How do we navigate the backlash when the product genuinely works and users love it?"
+  },
+  {
+    "id": 210,
+    "title": "AI Drug Discovery Validation Cycle",
+    "slug": "ai-drug-discovery-validation",
+    "category": "ai-native",
+    "tags": ["biotech", "ai", "enterprise-sales", "yc-w26"],
+    "context": "Inspired by 10x Science, Ditto Bio from YC W26. AI for protein characterization.",
+    "prompt": "Our AI platform does protein characterization 100x faster than traditional wet lab methods — what takes 6 months in a lab takes 2 days computationally. Pharma companies are interested but won't buy until we publish peer-reviewed validation. That takes 12-18 months. We have 14 months of runway. How do we survive the validation cycle when our customers require proof we can't produce fast enough?"
+  },
+  {
+    "id": 211,
+    "title": "AI Recruiting Agency No Humans",
+    "slug": "ai-recruiting-no-humans",
+    "category": "ai-native",
+    "tags": ["recruiting", "ai-services", "trust", "yc-w26"],
+    "context": "Inspired by Perfectly from YC W26. AI-native recruiting agency.",
+    "prompt": "We're an AI recruiting agency with zero human recruiters. Our AI sources candidates from GitHub, LinkedIn, and Stack Overflow, screens them with technical assessments, conducts async video interviews, and schedules finals with hiring managers. We're 80% cheaper than traditional agencies and fill roles 3x faster. But enterprise HR says 'we need a human recruiter we can call.' 15 startups love us, zero enterprises will sign. How do we cross the enterprise chasm?"
+  },
+  {
+    "id": 212,
+    "title": "Context Compression Middleware GTM",
+    "slug": "context-compression-gtm",
+    "category": "ai-native",
+    "tags": ["infrastructure", "ai", "developer-tools", "yc-w26"],
+    "context": "Inspired by compresr, The Token Company from YC W26. LLM token optimization.",
+    "prompt": "We built context compression middleware that reduces LLM token usage by 70% with minimal quality loss. Drop-in integration — 3 lines of code. We save AI companies $10K-$100K/month in API costs. But every prospect says 'cool, we'll get to it next quarter' because cost optimization isn't urgent when they're focused on shipping features. 400 GitHub stars, 12 paying customers at $500/mo. How do we create urgency for a 'nice to have' that saves real money?"
+  }
+]

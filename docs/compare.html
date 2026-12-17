@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blind Comparison — Founder CLI vs Generic LLMs</title>
+  <meta name="description" content="Multi-dimensional blind evaluation: Founder CLI skill-enhanced output vs GPT-5.4, Gemini 3.1 Pro, and Claude Opus 4.6 generic responses.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b0d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2310a37f'/%3E%3Cstop offset='1' stop-color='%230a84ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='%230b0b0d' stroke='rgba(255,255,255,0.18)'/%3E%3Cpath d='M22 44V20h14a8 8 0 0 1 0 16H26v8h-4zm4-12h10a4 4 0 0 0 0-8H26v8z' fill='url(%23g)'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b0b0d;--bg2:#070708;--surface:rgba(255,255,255,0.04);--surface2:rgba(255,255,255,0.06);--surface3:rgba(255,255,255,0.08);--border:rgba(255,255,255,0.08);--border-light:rgba(255,255,255,0.14);--border-active:rgba(255,255,255,0.28);--text:rgba(255,255,255,0.92);--text-secondary:rgba(255,255,255,0.68);--text-tertiary:rgba(255,255,255,0.44);--accent:#10a37f;--accent2:#0a84ff;--blue:#60a5fa;--green:#4ade80;--purple:#c084fc;--orange:#fbbf24;--pink:#f472b6;--red:#f87171;--container:1400px;--radius-lg:18px;--radius:14px;--radius-sm:10px;--shadow:0 24px 80px rgba(0,0,0,0.55);--shadow-soft:0 10px 40px rgba(0,0,0,0.35);--font:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;--mono:ui-monospace,'SF Mono','JetBrains Mono',monospace}
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;scroll-padding-top:88px}
+    body{font-family:var(--font);background:radial-gradient(1200px 600px at 50% -10%,rgba(16,163,127,0.12),transparent 55%),radial-gradient(1000px 520px at 80% 0%,rgba(10,132,255,0.10),transparent 60%),linear-gradient(var(--bg),var(--bg2));color:var(--text);overflow-x:hidden;min-height:100vh}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
+    a.btn,a.btn:hover,a.nav-cta,a.nav-cta:hover{text-decoration:none}
+    ::selection{background:rgba(16,163,127,0.22)}
+
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,11,13,0.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
+    .nav-inner{max-width:var(--container);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 1.25rem}
+    .nav-logo{font-size:0.95rem;font-weight:750;color:var(--text);display:flex;align-items:center;gap:0.55rem;letter-spacing:-0.02em}
+    .nav-logo:hover{text-decoration:none}
+    .logo-mark{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,rgba(16,163,127,1),rgba(10,132,255,1));box-shadow:0 8px 24px rgba(16,163,127,0.18)}
+    .nav-links{display:flex;gap:2rem;align-items:center}
+    .nav-links a{color:var(--text-secondary);font-size:0.82rem;font-weight:600;transition:color 0.15s}
+    .nav-links a:hover{color:var(--text);text-decoration:none}
+    .nav-links a.active{color:var(--text)}
+    .nav-links a.nav-cta{background:rgba(255,255,255,0.92);color:#000;font-size:0.78rem;font-weight:800;padding:0.5rem 1rem;border-radius:999px;transition:transform 0.15s,background 0.15s;box-shadow:0 10px 30px rgba(0,0,0,0.30)}
+    .nav-links a.nav-cta:hover{background:#fff;transform:translateY(-1px)}
+
+    .page-header{padding:7rem 1.25rem 2rem;text-align:center;max-width:900px;margin:0 auto}
+    .page-header h1{font-size:clamp(2rem,4.5vw,3rem);font-weight:820;letter-spacing:-0.04em;line-height:1.1;margin-bottom:0.75rem}
+    .page-header h1 .gradient{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+    .page-header p{font-size:1rem;color:var(--text-secondary);line-height:1.6;max-width:640px;margin:0 auto}
+    .page-header .subtitle{font-size:0.82rem;color:var(--text-tertiary);margin-top:0.5rem}
+
+    /* Stats */
+    .stats-bar{max-width:var(--container);margin:0 auto 2rem;padding:0 1.25rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+    .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.5rem;text-align:center;min-width:140px}
+    .stat-card .num{font-size:1.8rem;font-weight:800;letter-spacing:-0.03em}
+    .stat-card .num.green{color:var(--green)}.stat-card .num.blue{color:var(--blue)}.stat-card .num.purple{color:var(--purple)}.stat-card .num.orange{color:var(--orange)}
+    .stat-card .label{font-size:0.72rem;color:var(--text-tertiary);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-top:0.25rem}
+
+    /* Controls */
+    .controls{max-width:var(--container);margin:0 auto 1.5rem;padding:0 1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center}
+    .controls select{padding:0.5rem 0.9rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:0.82rem;font-family:var(--font);cursor:pointer}
+    .controls select:focus{border-color:var(--border-light);outline:none}
+    .nav-btn{padding:0.5rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-secondary);font-size:0.82rem;font-weight:600;font-family:var(--font);cursor:pointer;transition:all 0.15s}
+    .nav-btn:hover{border-color:var(--border-light);color:var(--text)}.nav-btn:disabled{opacity:0.3;cursor:not-allowed}
+    .nav-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}.nav-btn.primary:hover{filter:brightness(1.15)}
+    .question-counter{color:var(--text-tertiary);font-size:0.82rem;font-weight:600;margin-left:auto}
+
+    /* Question */
+    .question-section{max-width:var(--container);margin:0 auto 1.5rem;padding:0 1.25rem}
+    .question-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+    .question-meta{display:flex;gap:0.5rem;margin-bottom:0.75rem;flex-wrap:wrap}
+    .question-meta .tag{display:inline-block;padding:0.2rem 0.6rem;border-radius:999px;font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;background:rgba(16,163,127,0.15);color:var(--accent)}
+    .question-text{font-size:1.1rem;font-weight:600;line-height:1.5;color:var(--text)}
+    .question-context{font-size:0.82rem;color:var(--text-tertiary);margin-top:0.5rem;font-style:italic}
+
+    /* Response grid */
+    .responses-grid{max-width:var(--container);margin:0 auto 1.5rem;padding:0 1.25rem;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    @media(max-width:900px){.responses-grid{grid-template-columns:1fr}}
+    .response-card{background:var(--surface);border:2px solid var(--border);border-radius:var(--radius-lg);display:flex;flex-direction:column;transition:border-color 0.2s;position:relative}
+    .response-card.winner-card{border-color:var(--accent);box-shadow:0 0 30px rgba(16,163,127,0.15)}
+    .response-card.revealed.is-founder{border-color:var(--accent);box-shadow:0 0 30px rgba(16,163,127,0.15)}
+    .response-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+    .response-label{font-size:1.1rem;font-weight:800;letter-spacing:-0.01em}
+    .response-label.label-a{color:var(--blue)}.response-label.label-b{color:var(--purple)}.response-label.label-c{color:var(--orange)}.response-label.label-d{color:var(--pink)}
+    .model-badge{display:none;padding:0.25rem 0.7rem;border-radius:999px;font-size:0.72rem;font-weight:700;background:var(--surface2);color:var(--text-secondary)}
+    .response-card.revealed .model-badge{display:inline-block}
+    .response-card.revealed.is-founder .model-badge{background:rgba(16,163,127,0.2);color:var(--green)}
+    .response-body{padding:1.25rem;flex:1;overflow-y:auto;max-height:400px;font-size:0.85rem;line-height:1.65;color:var(--text-secondary)}
+    .response-body p{margin-bottom:0.75rem}.response-body h1,.response-body h2,.response-body h3{color:var(--text);margin:1rem 0 0.5rem;font-weight:700}
+    .response-body h3{font-size:0.95rem}.response-body ul,.response-body ol{margin:0.5rem 0 0.75rem 1.25rem}.response-body li{margin-bottom:0.3rem}
+    .response-body code{font-family:var(--mono);font-size:0.8rem;background:var(--surface2);padding:0.15rem 0.4rem;border-radius:4px}
+    .response-body blockquote{border-left:3px solid var(--border-light);padding:0.5rem 0 0.5rem 1rem;margin:0.75rem 0;color:var(--text-tertiary);font-style:italic}
+    .response-body table{width:100%;border-collapse:collapse;margin:0.75rem 0;font-size:0.8rem}
+    .response-body th,.response-body td{padding:0.4rem 0.6rem;border:1px solid var(--border);text-align:left}
+    .response-body th{background:var(--surface2);font-weight:700;color:var(--text)}
+    .response-body strong{color:var(--text);font-weight:600}.response-body hr{border:none;border-top:1px solid var(--border);margin:1rem 0}
+
+    /* Scoring */
+    .scoring-section{padding:0.75rem 1.25rem;border-top:1px solid var(--border)}
+    .scoring-section .dim-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-tertiary);margin-bottom:0.3rem}
+    .dim-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.4rem}
+    .dim-name{font-size:0.72rem;font-weight:600;color:var(--text-secondary);width:90px;flex-shrink:0}
+    .stars{display:flex;gap:2px}
+    .star{width:20px;height:20px;cursor:pointer;border:none;background:none;padding:0;color:var(--border-light);transition:color 0.1s;font-size:16px;line-height:1}
+    .star.filled{color:var(--orange)}.star:hover{color:var(--orange)}
+    .dim-score{font-size:0.72rem;font-weight:700;color:var(--text-tertiary);width:1.5rem;text-align:right;font-family:var(--mono)}
+
+    /* Reveal */
+    .reveal-section{max-width:var(--container);margin:0 auto 2rem;padding:0 1.25rem;text-align:center}
+    .reveal-btn{padding:0.7rem 2rem;border-radius:999px;border:2px solid var(--border-light);background:var(--surface);color:var(--text);font-size:0.9rem;font-weight:700;font-family:var(--font);cursor:pointer;transition:all 0.2s}
+    .reveal-btn:hover{border-color:var(--accent);background:rgba(16,163,127,0.08);color:var(--accent)}
+    .reveal-btn:disabled{opacity:0.3;cursor:not-allowed}
+    .reveal-info{margin-top:0.5rem;font-size:0.78rem;color:var(--text-tertiary)}
+
+    /* Verdict */
+    .verdict{margin-top:1.5rem;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);display:none;max-width:800px;margin-left:auto;margin-right:auto;text-align:left}
+    .verdict.visible{display:block}
+    .verdict h3{margin-bottom:0.75rem;font-size:1rem;text-align:center}
+    .verdict-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0.75rem;margin-bottom:1rem}
+    @media(max-width:700px){.verdict-grid{grid-template-columns:repeat(2,1fr)}}
+    .verdict-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:0.75rem;text-align:center}
+    .verdict-card.is-winner{border-color:var(--accent);background:rgba(16,163,127,0.08)}
+    .verdict-card .v-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.25rem}
+    .verdict-card .v-model{font-size:0.82rem;font-weight:700;color:var(--text)}
+    .verdict-card .v-score{font-size:1.5rem;font-weight:800;margin-top:0.25rem}
+    .verdict-card.is-winner .v-score{color:var(--green)}
+    .dim-breakdown{margin-top:1rem}
+    .dim-breakdown h4{font-size:0.82rem;margin-bottom:0.5rem;color:var(--text-secondary)}
+    .dim-bar-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem}
+    .dim-bar-label{font-size:0.72rem;font-weight:600;color:var(--text-tertiary);width:90px;flex-shrink:0}
+    .dim-bars{flex:1;display:flex;gap:3px;height:18px}
+    .dim-bar{border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:0.6rem;font-weight:700;color:rgba(0,0,0,0.7);transition:width 0.5s}
+    .dim-bar-legend{display:flex;gap:1rem;margin-top:0.5rem;justify-content:center;flex-wrap:wrap}
+    .dim-bar-legend span{font-size:0.7rem;display:flex;align-items:center;gap:0.3rem}
+    .legend-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+
+    /* Charts section */
+    .charts-section{max-width:var(--container);margin:0 auto 3rem;padding:0 1.25rem;display:none}
+    .charts-section.visible{display:block}
+    .charts-section h2{font-size:1.5rem;font-weight:800;letter-spacing:-0.03em;margin-bottom:0.5rem;text-align:center}
+    .charts-section .charts-subtitle{font-size:0.85rem;color:var(--text-secondary);text-align:center;margin-bottom:2rem}
+    .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+    @media(max-width:800px){.charts-grid{grid-template-columns:1fr}}
+    .chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem}
+    .chart-card h3{font-size:0.92rem;font-weight:700;margin-bottom:1rem}
+    .chart-card canvas{width:100%!important;height:auto!important}
+    .chart-card.full-width{grid-column:1/-1}
+
+    /* Winner banner */
+    .winner-banner{max-width:var(--container);margin:0 auto 2rem;padding:0 1.25rem;display:none}
+    .winner-banner.visible{display:block}
+    .winner-inner{background:linear-gradient(135deg,rgba(16,163,127,0.12),rgba(10,132,255,0.08));border:1px solid var(--accent);border-radius:var(--radius-lg);padding:2rem;text-align:center}
+    .winner-inner h2{font-size:1.3rem;font-weight:800;margin-bottom:0.5rem}
+    .winner-inner .winner-name{font-size:2rem;font-weight:900;color:var(--green);letter-spacing:-0.03em}
+    .winner-inner .winner-detail{font-size:0.85rem;color:var(--text-secondary);margin-top:0.5rem}
+
+    footer{padding:3rem 1.25rem;text-align:center;color:var(--text-tertiary);font-size:0.78rem;border-top:1px solid var(--border)}
+    footer a{color:var(--text-secondary)}
+    .response-body::-webkit-scrollbar{width:6px}.response-body::-webkit-scrollbar-track{background:transparent}.response-body::-webkit-scrollbar-thumb{background:var(--border-light);border-radius:3px}
+    @media(max-width:640px){.nav-links a:not(.nav-cta){display:none}.controls{flex-direction:column;align-items:stretch}.question-counter{margin-left:0}}
+  </style>
+</head>
+<body>
+
+<nav><div class="nav-inner">
+  <a href="index.html" class="nav-logo"><div class="logo-mark"></div>Founder CLI</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a><a href="examples.html">Examples</a><a href="compare.html" class="active">Compare</a>
+    <a href="https://github.com/TasteDotDev/founder-cli">GitHub</a>
+    <a href="index.html#get-started" class="nav-cta">Get started</a>
+  </div>
+</div></nav>
+
+<header class="page-header">
+  <h1>Blind <span class="gradient">Evaluation</span></h1>
+  <p>Same question. Four models. Rate each response on 5 dimensions before seeing which model wrote it.</p>
+  <div class="subtitle">Founder CLI (530+ frameworks) vs GPT-5.4 vs Gemini 3.1 Pro vs Claude Opus 4.6 (vanilla)</div>
+</header>
+
+<div class="stats-bar">
+  <div class="stat-card"><div class="num green" id="statQuestions">0</div><div class="label">Questions</div></div>
+  <div class="stat-card"><div class="num blue" id="statScored">0</div><div class="label">Scored</div></div>
+  <div class="stat-card"><div class="num purple" id="statRevealed">0</div><div class="label">Revealed</div></div>
+  <div class="stat-card"><div class="num orange" id="statFounderWins">--</div><div class="label">Founder CLI Wins</div></div>
+</div>
+
+<div class="controls">
+  <select id="categoryFilter"><option value="">All categories</option></select>
+  <button class="nav-btn" id="prevBtn" disabled>&larr; Prev</button>
+  <button class="nav-btn" id="nextBtn">Next &rarr;</button>
+  <button class="nav-btn" id="randomBtn">Random</button>
+  <button class="nav-btn" id="resetBtn" style="margin-left:0.5rem;color:var(--red);border-color:rgba(248,113,113,0.3)">Reset All</button>
+  <span class="question-counter" id="questionCounter">1 / 0</span>
+</div>
+
+<div class="question-section"><div class="question-card">
+  <div class="question-meta" id="questionMeta"></div>
+  <div class="question-text" id="questionText">Loading comparisons...</div>
+  <div class="question-context" id="questionContext"></div>
+</div></div>
+
+<div class="responses-grid" id="responsesGrid"></div>
+
+<div class="reveal-section">
+  <button class="reveal-btn" id="revealBtn" disabled>Score all responses first, then reveal</button>
+  <div class="reveal-info" id="revealInfo"></div>
+  <div class="verdict" id="verdict"></div>
+</div>
+
+<!-- Winner banner -->
+<div class="winner-banner" id="winnerBanner"><div class="winner-inner">
+  <h2>Overall Winner (Blind Evaluation)</h2>
+  <div class="winner-name" id="winnerName"></div>
+  <div class="winner-detail" id="winnerDetail"></div>
+</div></div>
+
+<!-- Charts -->
+<div class="charts-section" id="chartsSection">
+  <h2>Aggregate Results</h2>
+  <div class="charts-subtitle" id="chartsSubtitle"></div>
+  <div class="charts-grid">
+    <div class="chart-card"><h3>Average Score by Model</h3><canvas id="chartOverall" height="220"></canvas></div>
+    <div class="chart-card"><h3>Win Distribution</h3><canvas id="chartWins" height="220"></canvas></div>
+    <div class="chart-card full-width"><h3>Score by Dimension</h3><canvas id="chartDimensions" height="280"></canvas></div>
+    <div class="chart-card full-width"><h3>Score Distribution (All Questions)</h3><canvas id="chartDistribution" height="200"></canvas></div>
+  </div>
+</div>
+
+<footer>
+  <p>Responses generated by each model with the same prompt, zero system instructions.<br>
+  Founder CLI uses 530+ curated business frameworks. Built with <a href="https://github.com/TasteDotDev/founder-cli">Founder CLI</a>.</p>
+</footer>
+
+<script>
+// ── Markdown ──
+const md=(()=>{function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function inline(s){return s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\[([^\]]+)\]\(([^)]+)\)/g,'<a href="$2" target="_blank">$1</a>')}
+return function(text){if(!text)return'<p><em>No response available</em></p>';const lines=text.split('\n');let html='',inList=false,lt='';for(let i=0;i<lines.length;i++){const l=lines[i],t=l.trim();if(t.startsWith('### ')){if(inList){html+='</'+lt+'>';inList=false}html+='<h3>'+inline(esc(t.slice(4)))+'</h3>';continue}if(t.startsWith('## ')){if(inList){html+='</'+lt+'>';inList=false}html+='<h2>'+inline(esc(t.slice(3)))+'</h2>';continue}if(t.startsWith('# ')){if(inList){html+='</'+lt+'>';inList=false}html+='<h1>'+inline(esc(t.slice(2)))+'</h1>';continue}if(/^[-*_]{3,}$/.test(t)){if(inList){html+='</'+lt+'>';inList=false}html+='<hr>';continue}if(t.startsWith('> ')){if(inList){html+='</'+lt+'>';inList=false}html+='<blockquote>'+inline(esc(t.slice(2)))+'</blockquote>';continue}if(/^[-*]\s/.test(t)){if(!inList||lt!=='ul'){if(inList)html+='</'+lt+'>';html+='<ul>';inList=true;lt='ul'}html+='<li>'+inline(esc(t.replace(/^[-*]\s+/,'')))+'</li>';continue}if(/^\d+[.)]\s/.test(t)){if(!inList||lt!=='ol'){if(inList)html+='</'+lt+'>';html+='<ol>';inList=true;lt='ol'}html+='<li>'+inline(esc(t.replace(/^\d+[.)]\s+/,'')))+'</li>';continue}if(inList&&t===''){html+='</'+lt+'>';inList=false;continue}if(t==='')continue;if(inList){html+='</'+lt+'>';inList=false}html+='<p>'+inline(esc(t))+'</p>'}if(inList)html+='</'+lt+'>';return html}})();
+
+// ── Constants ──
+const LABELS=['A','B','C','D'];
+const LABEL_CLS=['label-a','label-b','label-c','label-d'];
+const MODEL_KEYS=['founder','gpt','gemini','claude'];
+const MODEL_NAMES={founder:'Founder CLI',gpt:'GPT-5.4',gemini:'Gemini 3.1 Pro',claude:'Claude Opus 4.6'};
+const MODEL_COLORS={founder:'#4ade80',gpt:'#60a5fa',gemini:'#fbbf24',claude:'#c084fc'};
+const DIMENSIONS=['Actionability','Depth','Specificity','Structure','Relevance'];
+const DIM_DESCRIPTIONS={Actionability:'Clear next steps you could act on today',Depth:'Thorough analysis, not surface-level',Specificity:'Concrete numbers, examples, benchmarks',Structure:'Well-organized, easy to follow',Relevance:'Directly addresses the actual question'};
+
+// ── State ──
+let comparisons=[];
+let currentIndex=0;
+let scores={};     // {qId: {A:{Actionability:3,...}, B:{...},...}}
+let revealed={};   // {qId: true}
+let shuffleMap={}; // {qId: [shuffled indices]}
+
+function save(){
+  localStorage.setItem('fc-scores',JSON.stringify(scores));
+  localStorage.setItem('fc-revealed',JSON.stringify(revealed));
+  localStorage.setItem('fc-shuffle',JSON.stringify(shuffleMap));
+}
+function load(){
+  try{scores=JSON.parse(localStorage.getItem('fc-scores')||'{}');revealed=JSON.parse(localStorage.getItem('fc-revealed')||'{}');shuffleMap=JSON.parse(localStorage.getItem('fc-shuffle')||'{}')}catch(e){}
+}
+
+// ── Load ──
+async function loadComparisons(){
+  try{
+    const resp=await fetch('comparisons/index.json');
+    if(resp.ok){const idx=await resp.json();const results=await Promise.all(idx.files.map(f=>fetch('comparisons/'+f).then(r=>r.ok?r.json():null)));comparisons=results.filter(Boolean)}
+  }catch(e){}
+  if(!comparisons.length){document.getElementById('questionText').textContent='No comparison data found. Run: tsx scripts/generate-comparisons.ts';return}
+  comparisons=comparisons.filter(c=>c.genericResponses&&Object.keys(c.genericResponses).length>0).sort((a,b)=>a.id-b.id);
+  const cats=[...new Set(comparisons.map(c=>c.category))].sort();
+  const sel=document.getElementById('categoryFilter');
+  cats.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c.replace(/-/g,' ').replace(/\b\w/g,x=>x.toUpperCase());sel.appendChild(o)});
+  comparisons.forEach(c=>{if(!shuffleMap[c.id])shuffleMap[c.id]=shuffle([0,1,2,3])});
+  save();renderCurrent();updateStats();
+}
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function filtered(){const c=document.getElementById('categoryFilter').value;return c?comparisons.filter(x=>x.category===c):comparisons}
+function getResponses(c){
+  return [{key:'founder',text:c.founderCliResponse,tokens:c.founderCliMeta?.tokensOut||0},
+    ...['gpt','gemini','claude'].map(k=>{const g=c.genericResponses?.[k];return{key:k,text:g?.response||null,tokens:g?.tokensOut||0}})];
+}
+
+function renderCurrent(){
+  const f=filtered();
+  if(!f.length){document.getElementById('questionText').textContent='No comparisons in this category.';return}
+  if(currentIndex>=f.length)currentIndex=f.length-1;if(currentIndex<0)currentIndex=0;
+  const comp=f[currentIndex],shuf=shuffleMap[comp.id]||[0,1,2,3],resps=getResponses(comp),isRevealed=!!revealed[comp.id];
+  const qScores=scores[comp.id]||{};
+
+  // Question
+  document.getElementById('questionMeta').innerHTML=`<span class="tag">${comp.category.replace(/-/g,' ')}</span>`+(comp.tags||[]).slice(0,3).map(t=>`<span class="tag" style="background:rgba(10,132,255,0.12);color:var(--blue)">${t}</span>`).join('');
+  document.getElementById('questionText').textContent=comp.prompt;
+  document.getElementById('questionContext').textContent=comp.context||'';
+
+  // Responses
+  const grid=document.getElementById('responsesGrid');grid.innerHTML='';
+  const allScored=shuf.every((_,si)=>{const s=qScores[LABELS[si]];return s&&DIMENSIONS.every(d=>s[d]>0)});
+
+  shuf.forEach((ri,si)=>{
+    const resp=resps[ri],label=LABELS[si],avail=resp.text!==null;
+    const lScores=qScores[label]||{};
+    // Find winner per question
+    let winnerLabel=null;
+    if(isRevealed){
+      let best=-1;shuf.forEach((_,i)=>{const s=qScores[LABELS[i]];if(s){const tot=DIMENSIONS.reduce((a,d)=>a+(s[d]||0),0);if(tot>best){best=tot;winnerLabel=LABELS[i]}}});
+    }
+    const card=document.createElement('div');
+    card.className='response-card'+(isRevealed?' revealed':'')+(isRevealed&&resp.key==='founder'?' is-founder':'')+(winnerLabel===label?' winner-card':'');
+
+    let scoringHTML='<div class="scoring-section">';
+    DIMENSIONS.forEach(dim=>{
+      const val=lScores[dim]||0;
+      let starsHTML='';
+      for(let s=1;s<=5;s++){starsHTML+=`<button class="star ${s<=val?'filled':''}" data-label="${label}" data-dim="${dim}" data-val="${s}" ${isRevealed?'disabled':''}  title="${dim}: ${s}/5">&#9733;</button>`}
+      scoringHTML+=`<div class="dim-row"><span class="dim-name" title="${DIM_DESCRIPTIONS[dim]}">${dim}</span><div class="stars">${starsHTML}</div><span class="dim-score">${val||''}</span></div>`;
+    });
+    scoringHTML+='</div>';
+
+    const totalScore=DIMENSIONS.reduce((a,d)=>a+(lScores[d]||0),0);
+
+    card.innerHTML=`
+      <div class="response-header">
+        <span class="response-label ${LABEL_CLS[si]}">Response ${label}${totalScore>0?' ('+totalScore+'/25)':''}</span>
+        <span class="model-badge">${MODEL_NAMES[resp.key]||resp.key}${resp.key==='founder'?' (Skill-Enhanced)':''}</span>
+      </div>
+      <div class="response-body">${avail?md(resp.text):'<p style="color:var(--text-tertiary);font-style:italic">Not yet generated.</p>'}</div>
+      ${avail?scoringHTML:''}`;
+    grid.appendChild(card);
+  });
+
+  // Star click handlers
+  grid.querySelectorAll('.star').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const{label,dim,val}=btn.dataset;
+      if(!scores[comp.id])scores[comp.id]={};if(!scores[comp.id][label])scores[comp.id][label]={};
+      scores[comp.id][label][dim]=parseInt(val);save();renderCurrent();updateStats();
+    });
+  });
+
+  // Reveal button
+  const rb=document.getElementById('revealBtn');
+  const scoredCount=shuf.filter((_,si)=>{const s=qScores[LABELS[si]];return s&&DIMENSIONS.every(d=>s[d]>0)}).length;
+  const availCount=shuf.filter((ri)=>resps[ri].text!==null).length;
+  document.getElementById('revealInfo').textContent=`${scoredCount}/${availCount} responses fully scored`;
+
+  if(isRevealed){rb.textContent='Models revealed';rb.disabled=true;showVerdict(comp,shuf,resps)}
+  else if(scoredCount>=availCount&&availCount>0){rb.textContent='Reveal which model is which';rb.disabled=false}
+  else{rb.textContent=`Score all ${availCount} responses first`;rb.disabled=true}
+
+  if(!isRevealed)document.getElementById('verdict').classList.remove('visible');
+
+  document.getElementById('prevBtn').disabled=currentIndex===0;
+  document.getElementById('nextBtn').disabled=currentIndex>=f.length-1;
+  document.getElementById('questionCounter').textContent=`${currentIndex+1} / ${f.length}`;
+}
+
+function showVerdict(comp,shuf,resps){
+  const v=document.getElementById('verdict');v.classList.add('visible');
+  const qScores_=scores[comp.id]||{};
+  // Calculate totals
+  const totals=[];
+  shuf.forEach((ri,si)=>{
+    const label=LABELS[si],resp=resps[ri],s=qScores_[label]||{};
+    const total=DIMENSIONS.reduce((a,d)=>a+(s[d]||0),0);
+    totals.push({label,key:resp.key,total,scores:s});
+  });
+  totals.sort((a,b)=>b.total-a.total);
+  const winner=totals[0];
+
+  let html=`<h3>Results for this question</h3><div class="verdict-grid">`;
+  totals.forEach((t,i)=>{
+    const isW=i===0;
+    html+=`<div class="verdict-card ${isW?'is-winner':''}">
+      <div class="v-label ${LABEL_CLS[LABELS.indexOf(t.label)]}">${t.label}</div>
+      <div class="v-model">${MODEL_NAMES[t.key]}${t.key==='founder'?' *':''}</div>
+      <div class="v-score">${t.total}/25</div></div>`;
+  });
+  html+='</div>';
+
+  // Dimension breakdown bars
+  html+=`<div class="dim-breakdown"><h4>Score Breakdown by Dimension</h4>`;
+  DIMENSIONS.forEach(dim=>{
+    html+=`<div class="dim-bar-row"><span class="dim-bar-label">${dim}</span><div class="dim-bars">`;
+    totals.forEach(t=>{
+      const w=(t.scores[dim]||0)/5*100;
+      html+=`<div class="dim-bar" style="width:${w}%;background:${MODEL_COLORS[t.key]};min-width:${t.scores[dim]?'18px':'0'}">${t.scores[dim]||''}</div>`;
+    });
+    html+='</div></div>';
+  });
+  html+=`<div class="dim-bar-legend">${totals.map(t=>`<span><span class="legend-dot" style="background:${MODEL_COLORS[t.key]}"></span>${MODEL_NAMES[t.key]}</span>`).join('')}</div>`;
+  html+='</div>';
+
+  if(winner.key==='founder'){html+=`<p style="margin-top:1rem;color:var(--green);font-weight:700;text-align:center">The framework-enhanced response won this round!</p>`}
+  else{html+=`<p style="margin-top:1rem;color:var(--text-secondary);text-align:center">${MODEL_NAMES[winner.key]} won this round with ${winner.total}/25.</p>`}
+  v.innerHTML=html;
+}
+
+function updateStats(){
+  const f=filtered();
+  document.getElementById('statQuestions').textContent=f.length;
+  let scoredQ=0,revealedQ=0,founderWins=0;
+  for(const c of comparisons){
+    const qs=scores[c.id];
+    if(qs&&Object.keys(qs).length>0)scoredQ++;
+    if(revealed[c.id]){
+      revealedQ++;
+      const shuf=shuffleMap[c.id]||[0,1,2,3];
+      const resps=getResponses(c);
+      let best=-1,bestKey='';
+      shuf.forEach((ri,si)=>{const s=qs?.[LABELS[si]];if(s){const t=DIMENSIONS.reduce((a,d)=>a+(s[d]||0),0);if(t>best){best=t;bestKey=resps[ri].key}}});
+      if(bestKey==='founder')founderWins++;
+    }
+  }
+  document.getElementById('statScored').textContent=scoredQ;
+  document.getElementById('statRevealed').textContent=revealedQ;
+  document.getElementById('statFounderWins').textContent=revealedQ>0?`${founderWins}/${revealedQ}`:'--';
+  if(revealedQ>=2)renderCharts();
+}
+
+// ── Charts (pure Canvas) ──
+function renderCharts(){
+  const section=document.getElementById('chartsSection');section.classList.add('visible');
+  const revealedComps=comparisons.filter(c=>revealed[c.id]);
+  document.getElementById('chartsSubtitle').textContent=`Based on ${revealedComps.length} blind evaluations`;
+
+  // Aggregate scores
+  const agg={};MODEL_KEYS.forEach(k=>{agg[k]={total:0,count:0,dims:{},wins:0};DIMENSIONS.forEach(d=>agg[k].dims[d]={total:0,count:0})});
+
+  revealedComps.forEach(c=>{
+    const shuf=shuffleMap[c.id]||[0,1,2,3];
+    const resps=getResponses(c),qs=scores[c.id]||{};
+    let best=-1,bestKey='';
+    shuf.forEach((ri,si)=>{
+      const key=resps[ri].key,s=qs[LABELS[si]];
+      if(s){
+        const t=DIMENSIONS.reduce((a,d)=>a+(s[d]||0),0);
+        agg[key].total+=t;agg[key].count++;
+        DIMENSIONS.forEach(d=>{agg[key].dims[d].total+=(s[d]||0);agg[key].dims[d].count++});
+        if(t>best){best=t;bestKey=key}
+      }
+    });
+    if(bestKey)agg[bestKey].wins++;
+  });
+
+  // Winner banner
+  const modelAvgs=MODEL_KEYS.map(k=>({key:k,avg:agg[k].count?agg[k].total/agg[k].count:0,wins:agg[k].wins})).sort((a,b)=>b.avg-a.avg);
+  const overallWinner=modelAvgs[0];
+  if(overallWinner.avg>0){
+    const wb=document.getElementById('winnerBanner');wb.classList.add('visible');
+    document.getElementById('winnerName').textContent=MODEL_NAMES[overallWinner.key];
+    document.getElementById('winnerDetail').textContent=`Avg score: ${overallWinner.avg.toFixed(1)}/25 | Won ${overallWinner.wins}/${revealedComps.length} questions`;
+  }
+
+  drawOverallChart(agg);drawWinsChart(agg,revealedComps.length);drawDimensionChart(agg);drawDistributionChart(revealedComps);
+}
+
+function drawOverallChart(agg){
+  const c=document.getElementById('chartOverall'),ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;c.width=c.offsetWidth*dpr;c.height=220*dpr;ctx.scale(dpr,dpr);
+  const W=c.offsetWidth,H=220,pad=60,barW=(W-pad*2)/MODEL_KEYS.length*0.6,gap=(W-pad*2)/MODEL_KEYS.length;
+
+  ctx.clearRect(0,0,W,H);
+  MODEL_KEYS.forEach((k,i)=>{
+    const avg=agg[k].count?agg[k].total/agg[k].count:0;
+    const h=(avg/25)*(H-pad-30);
+    const x=pad+i*gap+(gap-barW)/2;
+    ctx.fillStyle=MODEL_COLORS[k];
+    ctx.beginPath();
+    const r=4;const y=H-pad-h;
+    ctx.moveTo(x+r,y);ctx.lineTo(x+barW-r,y);ctx.quadraticCurveTo(x+barW,y,x+barW,y+r);ctx.lineTo(x+barW,H-pad);ctx.lineTo(x,H-pad);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.92)';ctx.font='bold 13px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillText(avg.toFixed(1),x+barW/2,y-6);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='11px Inter,sans-serif';
+    ctx.fillText(MODEL_NAMES[k].split(' ')[0],x+barW/2,H-pad+16);
+  });
+}
+
+function drawWinsChart(agg,total){
+  const c=document.getElementById('chartWins'),ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;c.width=c.offsetWidth*dpr;c.height=220*dpr;ctx.scale(dpr,dpr);
+  const W=c.offsetWidth,H=220,cx=W/2,cy=H/2-5,r=Math.min(W,H)/2-30;
+
+  ctx.clearRect(0,0,W,H);
+  let startAngle=-Math.PI/2;
+  MODEL_KEYS.forEach(k=>{
+    const pct=total?agg[k].wins/total:0;
+    if(pct===0)return;
+    const endAngle=startAngle+pct*2*Math.PI;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,startAngle,endAngle);ctx.closePath();
+    ctx.fillStyle=MODEL_COLORS[k];ctx.fill();
+    // Label
+    const mid=(startAngle+endAngle)/2;
+    const lx=cx+Math.cos(mid)*(r*0.65);
+    const ly=cy+Math.sin(mid)*(r*0.65);
+    ctx.fillStyle='rgba(0,0,0,0.8)';ctx.font='bold 12px Inter,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    if(pct>0.08)ctx.fillText(Math.round(pct*100)+'%',lx,ly);
+    startAngle=endAngle;
+  });
+  // Legend
+  let ly=H-15;
+  ctx.textBaseline='alphabetic';
+  MODEL_KEYS.forEach((k,i)=>{
+    const lx=10+i*(W/4);
+    ctx.fillStyle=MODEL_COLORS[k];ctx.fillRect(lx,ly-8,8,8);
+    ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';
+    ctx.fillText(MODEL_NAMES[k].split(' ')[0]+' '+agg[k].wins,lx+12,ly);
+  });
+}
+
+function drawDimensionChart(agg){
+  const c=document.getElementById('chartDimensions'),ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;c.width=c.offsetWidth*dpr;c.height=280*dpr;ctx.scale(dpr,dpr);
+  const W=c.offsetWidth,H=280,pad=100,barH=12,groupH=MODEL_KEYS.length*barH+MODEL_KEYS.length*3+15;
+
+  ctx.clearRect(0,0,W,H);
+  DIMENSIONS.forEach((dim,di)=>{
+    const gy=30+di*groupH/DIMENSIONS.length*(DIMENSIONS.length)+di*2;
+    ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='11px Inter,sans-serif';ctx.textAlign='right';ctx.textBaseline='middle';
+    ctx.fillText(dim,pad-10,gy+MODEL_KEYS.length*barH/2);
+
+    MODEL_KEYS.forEach((k,ki)=>{
+      const d=agg[k].dims[dim];
+      const avg=d&&d.count?d.total/d.count:0;
+      const w=(avg/5)*(W-pad-40);
+      const y=gy+ki*(barH+2);
+      ctx.fillStyle=MODEL_COLORS[k];
+      ctx.beginPath();
+      ctx.roundRect?ctx.roundRect(pad,y,Math.max(w,1),barH,2):ctx.fillRect(pad,y,Math.max(w,1),barH);
+      ctx.fill();
+      if(avg>0){ctx.fillStyle='rgba(255,255,255,0.8)';ctx.font='bold 9px Inter,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(avg.toFixed(1),pad+w+4,y+barH/2)}
+    });
+  });
+  // Legend
+  MODEL_KEYS.forEach((k,i)=>{
+    const lx=pad+i*((W-pad)/4);
+    ctx.fillStyle=MODEL_COLORS[k];ctx.fillRect(lx,H-18,8,8);
+    ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='10px Inter,sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+    ctx.fillText(MODEL_NAMES[k],lx+12,H-10);
+  });
+}
+
+function drawDistributionChart(revealedComps){
+  const c=document.getElementById('chartDistribution'),ctx=c.getContext('2d');
+  const dpr=window.devicePixelRatio||1;c.width=c.offsetWidth*dpr;c.height=200*dpr;ctx.scale(dpr,dpr);
+  const W=c.offsetWidth,H=200,pad=50;
+
+  // Collect all total scores per model
+  const allScores={};MODEL_KEYS.forEach(k=>allScores[k]=[]);
+  revealedComps.forEach(comp=>{
+    const shuf=shuffleMap[comp.id]||[0,1,2,3],resps=getResponses(comp),qs=scores[comp.id]||{};
+    shuf.forEach((ri,si)=>{
+      const key=resps[ri].key,s=qs[LABELS[si]];
+      if(s){const t=DIMENSIONS.reduce((a,d)=>a+(s[d]||0),0);allScores[key].push(t)}
+    });
+  });
+
+  ctx.clearRect(0,0,W,H);
+  // Box plot style: show min, Q1, median, Q3, max for each model
+  MODEL_KEYS.forEach((k,i)=>{
+    const vals=allScores[k].sort((a,b)=>a-b);
+    if(!vals.length)return;
+    const x=pad+i*((W-pad*2)/MODEL_KEYS.length)+((W-pad*2)/MODEL_KEYS.length)/2;
+    const min=vals[0],max=vals[vals.length-1];
+    const q1=vals[Math.floor(vals.length*0.25)]||min;
+    const med=vals[Math.floor(vals.length*0.5)]||min;
+    const q3=vals[Math.floor(vals.length*0.75)]||max;
+    const toY=v=>H-pad-(v/25)*(H-pad-20);
+
+    // Whisker
+    ctx.strokeStyle=MODEL_COLORS[k];ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(x,toY(min));ctx.lineTo(x,toY(max));ctx.stroke();
+    // Caps
+    ctx.beginPath();ctx.moveTo(x-8,toY(min));ctx.lineTo(x+8,toY(min));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(x-8,toY(max));ctx.lineTo(x+8,toY(max));ctx.stroke();
+    // Box
+    ctx.fillStyle=MODEL_COLORS[k]+'44';
+    ctx.fillRect(x-18,toY(q3),36,toY(q1)-toY(q3));
+    ctx.strokeRect(x-18,toY(q3),36,toY(q1)-toY(q3));
+    // Median
+    ctx.fillStyle=MODEL_COLORS[k];
+    ctx.fillRect(x-18,toY(med)-1.5,36,3);
+    // Label
+    ctx.fillStyle='rgba(255,255,255,0.6)';ctx.font='11px Inter,sans-serif';ctx.textAlign='center';
+    ctx.fillText(MODEL_NAMES[k].split(' ')[0],x,H-pad+16);
+    ctx.fillStyle='rgba(255,255,255,0.5)';ctx.font='9px Inter,sans-serif';
+    ctx.fillText('med:'+med,x,H-pad+28);
+  });
+  // Y axis
+  ctx.fillStyle='rgba(255,255,255,0.3)';ctx.font='9px Inter,sans-serif';ctx.textAlign='right';
+  for(let v=0;v<=25;v+=5){const y=H-pad-(v/25)*(H-pad-20);ctx.fillText(v,pad-8,y+3);ctx.strokeStyle='rgba(255,255,255,0.06)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-20,y);ctx.stroke()}
+}
+
+// ── Events ──
+document.getElementById('prevBtn').addEventListener('click',()=>{currentIndex--;renderCurrent()});
+document.getElementById('nextBtn').addEventListener('click',()=>{currentIndex++;renderCurrent()});
+document.getElementById('randomBtn').addEventListener('click',()=>{currentIndex=Math.floor(Math.random()*filtered().length);renderCurrent()});
+document.getElementById('categoryFilter').addEventListener('change',()=>{currentIndex=0;renderCurrent();updateStats()});
+document.getElementById('revealBtn').addEventListener('click',()=>{
+  const c=filtered()[currentIndex];if(!c)return;revealed[c.id]=true;save();renderCurrent();updateStats();
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  if(!confirm('Reset all scores and reveals?'))return;
+  scores={};revealed={};shuffleMap={};localStorage.removeItem('fc-scores');localStorage.removeItem('fc-revealed');localStorage.removeItem('fc-shuffle');
+  comparisons.forEach(c=>shuffleMap[c.id]=shuffle([0,1,2,3]));save();
+  document.getElementById('winnerBanner').classList.remove('visible');
+  document.getElementById('chartsSection').classList.remove('visible');
+  renderCurrent();updateStats();
+});
+
+// ── Init ──
+load();loadComparisons();
+</script>
+</body>
+</html>
